@@ -1,0 +1,6 @@
+assets: ../install
+
+app:
+  # 包名为 com.aliothmoon.maafw.maawanxiang
+  id: maawanxiang
+  label: MaaWanXiang
