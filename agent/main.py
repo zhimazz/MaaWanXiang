@@ -5,9 +5,14 @@ from maa.toolkit import Toolkit
 
 import my_action
 import my_reco
+import wxq_actions
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(line_buffering=True)
     Toolkit.init_option("./")
 
     if len(sys.argv) < 2:

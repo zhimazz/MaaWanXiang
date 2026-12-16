@@ -1,0 +1,23 @@
+{
+    "schema_version": 1,
+    "season": "S2",
+    "source": "manual-default",
+    "source_url": "",
+    "updated_at": "2026-12-16T18:05:00+08:00",
+    "commanders": [
+        { "name": "杨玉环", "aliases": ["玉环"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "闹闹", "aliases": [], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "白歌", "aliases": [], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "孙小宾", "aliases": ["孙膑"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "乔汐", "aliases": [], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "嬴律", "aliases": ["赢律"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "常小娥", "aliases": ["嫦娥"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "香香", "aliases": ["孙尚香"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "马可", "aliases": ["马可波罗"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "姜导", "aliases": ["姜子牙"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "瑶妹", "aliases": ["瑶"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "庄小鱼", "aliases": ["庄周"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "小妲己", "aliases": ["妲己"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 },
+        { "name": "阿离", "aliases": ["公孙离"], "win_rate": 0.0, "top4_rate": 0.0, "avg_rank": 4.5 }
+    ]
+}

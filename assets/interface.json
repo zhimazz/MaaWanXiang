@@ -10,7 +10,7 @@
     "license": "MIT",
     "welcome": "首次使用！欢迎使用 MaaWanXiang!",
     // 填写项目地址和版本号可实现自动更新功能
-    "github": "https://github.com/wwb2022/MaaWanXiang",
+    "github": "https://github.com/zhimazz/MaaWanXiang",
     "version": "1.0.0",
     // Mirror酱为第三方分发服务，新项目默认关闭
     // 若有需要请联系 Mirror酱 开通，直接自行开启是无法使用的
@@ -51,14 +51,20 @@
             ]
         }
     ],
-    // 可选的 agent 示例
-    // "agent": {
-    //     "child_exec": "python",
-    //     "child_args": [
-    //         "./agent/main.py"
-    //     ]
-    // },
+    "agent": {
+        "child_exec": "python",
+        "child_args": [
+            "./agent/main.py"
+        ]
+    },
     "task": [
+        {
+            "name": "S2 自动下棋（AI 推荐模式）",
+            "entry": "WXQ_StartAutoChess",
+            "option": [
+                "棋手排序指标"
+            ]
+        },
         {
             "name": "普通任务",
             "entry": "MyTask1"
@@ -84,6 +90,57 @@
         }
     ],
     "option": {
+        "棋手排序指标": {
+            "type": "select",
+            "default_case": "胜率优先",
+            "cases": [
+                {
+                    "name": "胜率优先",
+                    "pipeline_override": {
+                        "WXQ_StartAutoChess": {
+                            "custom_action_param": {
+                                "sort_by": "win_rate"
+                            }
+                        },
+                        "WXQ_SelectCommander": {
+                            "custom_action_param": {
+                                "sort_by": "win_rate"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "前四率优先",
+                    "pipeline_override": {
+                        "WXQ_StartAutoChess": {
+                            "custom_action_param": {
+                                "sort_by": "top4_rate"
+                            }
+                        },
+                        "WXQ_SelectCommander": {
+                            "custom_action_param": {
+                                "sort_by": "top4_rate"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "场均排名优先",
+                    "pipeline_override": {
+                        "WXQ_StartAutoChess": {
+                            "custom_action_param": {
+                                "sort_by": "avg_rank"
+                            }
+                        },
+                        "WXQ_SelectCommander": {
+                            "custom_action_param": {
+                                "sort_by": "avg_rank"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
         "任务选项1": {
             "type": "select",
             "cases": [

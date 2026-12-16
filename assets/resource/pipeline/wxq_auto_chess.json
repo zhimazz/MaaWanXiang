@@ -1,0 +1,272 @@
+{
+    "WXQ_StartAutoChess": {
+        "doc": "S2 自动下棋入口：每次运行先自动刷新棋手胜率数据，再进入主循环。",
+        "action": "Custom",
+        "custom_action": "wxq_refresh_data",
+        "custom_action_param": {
+            "sort_by": "win_rate"
+        },
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_MainLoop": {
+        "doc": "主循环分发节点：高频局内 AI 推荐排首位提速（战斗动画期间最长等待 180s）。",
+        "timeout": 180000,
+        "next": [
+            "WXQ_FollowAIRecommend",
+            "WXQ_SelectCommander",
+            "WXQ_LobbyStartGame",
+            "WXQ_RoomStartMatch",
+            "WXQ_CancelProtectCard",
+            "WXQ_ResultExit",
+            "WXQ_ResultPickReward",
+            "WXQ_ResultNext",
+            "WXQ_ClosePopupConfirm",
+            "WXQ_ClosePopupBroadcast",
+            "WXQ_ClosePopupKnow"
+        ]
+    },
+    "WXQ_LobbyStartGame": {
+        "doc": "S2 主大厅 & 模式选择页右下角【开始游戏】按钮（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            960,
+            600,
+            310,
+            100
+        ],
+        "expected": "开始游戏",
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_RoomStartMatch": {
+        "doc": "S2 排位房间右下角【开始匹配】按钮（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            960,
+            600,
+            310,
+            100
+        ],
+        "expected": "开始匹配",
+        "action": "Click",
+        "post_delay": 2000,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_SelectCommander": {
+        "doc": "S2 选棋手界面：识别顶部【选择棋手】，OCR 底部 8 个棋手栏，按榜单选择排名最高者并确认（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            550,
+            0,
+            180,
+            45
+        ],
+        "expected": "选择棋手",
+        "action": "Custom",
+        "custom_action": "wxq_select_best_commander",
+        "custom_action_param": {
+            "sort_by": "win_rate",
+            "ocr_node": "WXQ_DynamicOCR",
+            "click_y": 650,
+            "candidate_rois": [
+                [285, 670, 85, 40],
+                [370, 670, 85, 40],
+                [455, 670, 85, 40],
+                [540, 670, 85, 40],
+                [625, 670, 85, 40],
+                [710, 670, 85, 40],
+                [795, 670, 85, 40],
+                [880, 670, 85, 40]
+            ]
+        },
+        "post_delay": 800,
+        "next": [
+            "WXQ_ConfirmCommander",
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ConfirmCommander": {
+        "doc": "S2 选棋手界面右下角【确定】按钮（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            1070,
+            610,
+            160,
+            80
+        ],
+        "expected": "确定",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_FollowAIRecommend": {
+        "doc": "S2 局内实时 AI 推荐（严格锁定第一条指令行 y=76..118，提速至 120ms 节拍，覆盖天赋/拍卖/铸造/指定等全部动词）。",
+        "recognition": "OCR",
+        "roi": [
+            1045,
+            76,
+            168,
+            42
+        ],
+        "expected": "(升级|商店|商|刷新|锁定|天赋|打开天赋|打开.*选择|选择|选用|竞拍|竟拍|拍卖|音拍|拍|购买|买|使用|上阵|打出|部署|穿戴|装备|替换|转移|铸造|造成|移动|调整|交换|换位|指定|出售|卖出|卖掉|准备开战|开战|用)",
+        "action": "Custom",
+        "custom_action": "wxq_follow_ai_recommend",
+        "custom_action_param": {
+            "hint_roi": [1045, 76, 168, 42],
+            "backup_roi": [1045, 130, 145, 38],
+            "ocr_node": "WXQ_DynamicOCR"
+        },
+        "post_delay": 120,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_DynamicOCR": {
+        "doc": "供 Agent 自定义动作动态覆写 ROI 与 expected 的通用 OCR 节点。",
+        "recognition": "OCR"
+    },
+    "WXQ_CancelProtectCard": {
+        "doc": "排位结算【是否使用保分卡】弹窗：优先拦截并统一点击【取消】（排在通用确认弹窗之前）。",
+        "recognition": "OCR",
+        "roi": [
+            300,
+            140,
+            680,
+            320
+        ],
+        "expected": "(保分卡|掉分保护|排位保护)",
+        "action": "DoNothing",
+        "next": [
+            "WXQ_ClickCancel",
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ClickCancel": {
+        "doc": "点击保分卡弹窗左下/中左【取消】按钮。",
+        "recognition": "OCR",
+        "roi": [
+            300,
+            400,
+            440,
+            240
+        ],
+        "expected": "(取消|暂不使用|不使用)",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ResultExit": {
+        "doc": "S2 淘汰结算第 1 页【现在退出】按钮（已实机校准 1280x720，pre_delay 1000ms 等名次动画落稳防吞点击，避免点到继续观战）。",
+        "recognition": "OCR",
+        "roi": [
+            400,
+            580,
+            190,
+            70
+        ],
+        "expected": "现在退出",
+        "action": "Click",
+        "pre_delay": 1000,
+        "post_delay": 1800,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ResultPickReward": {
+        "doc": "S2 结算翻牌页【选择你的奖励】：自动点击中间奖励卡翻牌（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            480,
+            20,
+            320,
+            70
+        ],
+        "expected": "选择你的奖励",
+        "action": "Click",
+        "target": [
+            640,
+            360,
+            20,
+            20
+        ],
+        "post_delay": 1500,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ResultNext": {
+        "doc": "S2 结算翻牌/成就/段位/战绩页右下角【下一步 / 再来一局】按钮（已实机校准 1280x720，兼容宽字距 '下 一步'）。",
+        "recognition": "OCR",
+        "roi": [
+            1030,
+            610,
+            230,
+            95
+        ],
+        "expected": "(再来一局|下一步|一步|继续|返回房间|返回大厅)",
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ClosePopupConfirm": {
+        "doc": "关闭 S2 阵营解锁规则等带【确认】按钮的弹窗（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            560,
+            560,
+            160,
+            80
+        ],
+        "expected": "确认",
+        "action": "Click",
+        "post_delay": 800,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ClosePopupBroadcast": {
+        "doc": "关闭【一键开播功能解锁】弹窗右上角 X（已实机校准 1280x720）。",
+        "recognition": "OCR",
+        "roi": [
+            250,
+            75,
+            240,
+            55
+        ],
+        "expected": "一键开播",
+        "action": "Click",
+        "target": [
+            1008,
+            109,
+            10,
+            10
+        ],
+        "post_delay": 800,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    },
+    "WXQ_ClosePopupKnow": {
+        "doc": "通用【知道了】提示弹窗兜底关闭。",
+        "recognition": "OCR",
+        "expected": "知道了",
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "WXQ_MainLoop"
+        ]
+    }
+}
